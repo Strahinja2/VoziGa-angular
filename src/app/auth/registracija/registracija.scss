@@ -1,0 +1,90 @@
+.register-container {
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  position: relative;
+}
+
+.icon-container {
+  font-size: 48px;
+  margin-bottom: 10px;
+  color: #007bff; /* Plava boja */
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.register-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: 700;
+  font-size: 28px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+form label input[type="checkbox"] {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+form button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;  /* PLAVO dugme */
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+form p {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+form p[style*="color: red"] {
+  color: red;
+}
+
+form p[style*="color: green"] {
+  color: green;
+}

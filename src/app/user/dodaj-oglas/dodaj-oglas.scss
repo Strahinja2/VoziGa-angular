@@ -1,0 +1,84 @@
+h2 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.greska {
+  color: #d9534f;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-weight: 600;
+}
+
+.oglas-form {
+  max-width: 450px;
+  margin: 0 auto;
+  background-color: #fafafa;
+  padding: 25px 30px;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.oglas-form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #555;
+}
+
+.oglas-form input[type="text"],
+.oglas-form input[type="number"],
+.oglas-form select,
+.oglas-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.oglas-form input[type="text"]:focus,
+.oglas-form input[type="number"]:focus,
+.oglas-form select:focus,
+.oglas-form textarea:focus {
+  border-color: #007bff;
+  outline: none;
+  background-color: #fff;
+}
+
+.oglas-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.oglas-form button {
+  margin-top: 25px;
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.oglas-form button:hover {
+  background-color: #0056b3;
+}

@@ -1,0 +1,76 @@
+<div class="filter-sort-container">
+  <input
+    type="text"
+    placeholder="Pretraži po marki ili modelu"
+    [(ngModel)]="filterText"
+  />
+
+  <select [(ngModel)]="filterKaroserija">
+    <option value="">Karoserija</option>
+    <option *ngFor="let k of karoserije" [value]="k">{{ k }}</option>
+  </select>
+
+  <select [(ngModel)]="filterGorivo">
+    <option value="">Gorivo</option>
+    <option *ngFor="let g of goriva" [value]="g">{{ g }}</option>
+  </select>
+
+  <select [(ngModel)]="filterRegion">
+    <option value="">Region</option>
+    <option *ngFor="let r of regioni" [value]="r">{{ r }}</option>
+  </select>
+
+  <select [(ngModel)]="sortOption">
+    <option value="">Sortiraj</option>
+    <option value="cenaAsc">Cena: Najniža → Najviša</option>
+    <option value="cenaDesc">Cena: Najviša → Najniža</option>
+    <option value="godinaAsc">Godina: Najstariji → Najnoviji</option>
+    <option value="godinaDesc">Godina: Najnoviji → Najstariji</option>
+  </select>
+
+  <button (click)="resetujFiltere()">Resetuj filtere</button>
+</div>
+
+<div class="oglasi-container">
+  <div class="oglas-card" *ngFor="let auto of filtriraniAutomobili()">
+    <img [src]="auto.slikaUrl || 'assets/images/default.jpg'" alt="{{ auto.marka }} {{ auto.model }}" />
+    <h3>{{ auto.marka }} {{ auto.model }}</h3>
+    <p>Godina proizvodnje: {{ auto.godina }}</p>
+    <p>Cena: {{ auto.cena | currency:'EUR':'symbol':'1.0-0' }}</p>
+    <p>Karoserija: {{ auto.karoserija }}</p>
+    <p>Gorivo: {{ auto.gorivo }}</p>
+    <p>Region: {{ auto.region }}</p>
+
+    <div class="dugmad-kontejner">
+      <!-- Detaljnije -->
+      <button [routerLink]="['/oglasi', auto.id]">Detaljnije</button>
+
+      <!-- Srce za praćenje oglasa -->
+      <button *ngIf="ulogovanKorisnik" (click)="togglePracenje(auto.id)" class="btn-prati" type="button" aria-label="Prati oglas">
+        <span [ngClass]="{ 'active': isZapracen(auto.id), 'inactive': !isZapracen(auto.id) }">♥</span>
+      </button>
+
+      <!-- Obriši oglas (samo admin) -->
+      <button *ngIf="ulogovanKorisnik?.role === 'admin'" (click)="obrisiOglas(auto.id)" class="btn-delete">
+        ❌ Obriši
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Chat widget -->
+<div class="chat-widget" *ngIf="ulogovanKorisnik">
+  <div class="chat-header" (click)="toggleChat()">
+    💬 Chat podrška
+    <span class="toggle-icon">{{ showChat ? '−' : '+' }}</span>
+  </div>
+
+  <div class="chatbot-container" *ngIf="showChat">
+    <app-chat-bot></app-chat-bot>
+  </div>
+</div>
+
+<!-- Ako nije ulogovan -->
+<div class="chatbot-login-msg" *ngIf="!ulogovanKorisnik">
+  <p>Ulogujte se da biste koristili chat podršku.</p>
+</div>

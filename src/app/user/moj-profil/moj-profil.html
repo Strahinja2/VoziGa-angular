@@ -1,0 +1,27 @@
+<div class="profil-container" *ngIf="korisnik; else noUser">
+  <h2>Moj profil</h2>
+  <form (ngSubmit)="sacuvaj()" class="profil-form">
+    <label for="ime">Ime:</label>
+    <input id="ime" type="text" [(ngModel)]="ime" name="ime" />
+
+    <label for="prezime">Prezime:</label>
+    <input id="prezime" type="text" [(ngModel)]="prezime" name="prezime" />
+
+    <label for="telefon">Telefon:</label>
+    <input id="telefon" type="text" [(ngModel)]="telefon" name="telefon" />
+
+    <label for="grad">Grad:</label>
+    <input id="grad" type="text" [(ngModel)]="grad" name="grad" />
+
+    <label for="ulica">Ulica:</label>
+    <input id="ulica" type="text" [(ngModel)]="ulica" name="ulica" />
+
+    <button type="submit">Sačuvaj</button>
+  </form>
+
+  <p *ngIf="poruka" class="poruka">{{ poruka }}</p>
+</div>
+
+<ng-template #noUser>
+  <p class="no-user-msg">Niste ulogovani.</p>
+</ng-template>

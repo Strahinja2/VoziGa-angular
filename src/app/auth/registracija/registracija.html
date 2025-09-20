@@ -1,0 +1,27 @@
+<div class="register-container">
+  <div class="icon-container">🚗</div>
+  <h2>Registracija</h2>
+  <form (ngSubmit)="registrujSe()">
+    <label for="username">Korisničko ime:</label>
+    <input id="username" [(ngModel)]="username" name="username" required>
+
+    <label for="email">Email:</label>
+    <input id="email" [(ngModel)]="email" name="email" type="email" required>
+
+    <label for="password">Lozinka:</label>
+    <input id="password" [(ngModel)]="password" name="password" type="password" required>
+
+    <label for="potvrdaLozinke">Potvrda lozinke:</label>
+    <input id="potvrdaLozinke" [(ngModel)]="potvrdaLozinke" name="potvrdaLozinke" type="password" required>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="prihvatioUslove" name="prihvatioUslove" required>
+      Prihvatam uslove korišćenja
+    </label>
+
+    <button type="submit">Registruj se</button>
+  </form>
+
+  <p *ngIf="greska" style="color: red">{{ greska }}</p>
+  <p *ngIf="uspeh" style="color: green">{{ uspeh }}</p>
+</div>

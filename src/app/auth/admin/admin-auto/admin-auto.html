@@ -1,0 +1,22 @@
+<h2>Oglasi na odobrenju</h2>
+
+<div *ngIf="automobiliNaOdobrenju.length === 0" class="no-ads">
+  <p>Trenutno nema oglasa na čekanju.</p>
+</div>
+
+<!-- Kontejner za oglase -->
+<div class="auto-container">
+  <div *ngFor="let auto of automobiliNaOdobrenju" class="auto-card">
+    <img [src]="auto.slikaUrl || 'assets/images/default.jpg'" alt="{{auto.marka}} {{auto.model}}" />
+    
+    <h3>{{auto.marka}} {{auto.model}} ({{auto.godina}})</h3>
+    <p><strong>Cena:</strong> {{auto.cena}} €</p>
+    <p><strong>Opis:</strong> {{auto.opis}}</p>
+    <p><strong>Region:</strong> {{auto.region}}</p>
+
+    <div class="buttons">
+      <button (click)="odobri(auto.id)">Odobri</button>
+      <button (click)="odbij(auto.id)">Odbij</button>
+    </div>
+  </div>
+</div>

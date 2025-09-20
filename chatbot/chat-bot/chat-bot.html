@@ -1,0 +1,16 @@
+<div class="chat-window">
+  <div class="messages">
+    <div *ngFor="let msg of messages" [ngClass]="['msg', msg.from]">
+      <span>{{ msg.text }}</span>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Unesi pitanje..."
+    />
+    <button (click)="sendMessage()">➤</button>
+  </div>
+</div>

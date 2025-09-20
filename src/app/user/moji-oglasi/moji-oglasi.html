@@ -1,0 +1,61 @@
+<div class="moji-oglasi-container" *ngIf="korisnik; else nijeUlogovan">
+  <h2>Moji oglasi</h2>
+
+  <div *ngIf="mojiOglasi.length > 0; else nemaOglasa">
+    <ul class="lista-oglasa">
+      <li *ngFor="let oglas of mojiOglasi" class="oglas-item">
+        <img [src]="oglas.slikaUrl || 'assets/images/default.jpg'" alt="{{oglas.marka}} {{oglas.model}}" class="oglas-slika" />
+        <div class="oglas-info">
+          <h3>{{ oglas.marka }} {{ oglas.model }} ({{ oglas.godina }})</h3>
+          <p>Cena: {{ oglas.cena | number }} EUR</p>
+          <p>Status: 
+            <span [ngClass]="{
+              'status-pending': oglas.status === 'pending',
+              'status-approved': oglas.status === 'approved',
+              'status-rejected': oglas.status === 'rejected'
+            }">{{ oglas.status | titlecase }}</span>
+          </p>
+          <p>{{ oglas.opis }}</p>
+
+          <!-- Dugme za brisanje oglasa -->
+          <button class="btn-delete" (click)="obrisiMojOglas(oglas.id!)">❌ Obriši</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <ng-template #nemaOglasa>
+    <p>Nemate postavljenih oglasa.</p>
+  </ng-template>
+
+  <!-- Nova sekcija za prikaz praćenih oglasa -->
+  <h2>Praćeni oglasi</h2>
+
+  <div *ngIf="praceniOglasi.length > 0; else nemaPracenih">
+    <ul class="lista-oglasa">
+      <li *ngFor="let oglas of praceniOglasi" class="oglas-item">
+        <img [src]="oglas.slikaUrl || 'assets/images/default.jpg'" alt="{{oglas.marka}} {{oglas.model}}" class="oglas-slika" />
+        <div class="oglas-info">
+          <h3>{{ oglas.marka }} {{ oglas.model }} ({{ oglas.godina }})</h3>
+          <p>Cena: {{ oglas.cena | number }} EUR</p>
+          <p>Status: 
+            <span [ngClass]="{
+              'status-pending': oglas.status === 'pending',
+              'status-approved': oglas.status === 'approved',
+              'status-rejected': oglas.status === 'rejected'
+            }">{{ oglas.status | titlecase }}</span>
+          </p>
+          <p>{{ oglas.opis }}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <ng-template #nemaPracenih>
+    <p>Nemate praćenih oglasa.</p>
+  </ng-template>
+</div>
+
+<ng-template #nijeUlogovan>
+  <p>Morate biti ulogovani da vidite svoje oglase.</p>
+</ng-template>

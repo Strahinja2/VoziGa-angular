@@ -1,0 +1,82 @@
+h2 {
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #0056b3;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+/* Poruka kada nema oglasa */
+.no-ads {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin-top: 20px;
+}
+
+/* Kontejner za centriranje oglasa */
+.auto-container {
+  display: flex;
+  justify-content: center;  /* Centriranje po horizontali */
+  flex-wrap: wrap;          /* Da se kartice prelamaju u novi red */
+  gap: 20px;                /* Razmak između kartica */
+  margin-top: 20px;
+}
+
+/* Kartica za oglas */
+.auto-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  max-width: 350px;
+  width: 100%;
+  background-color: #fafafa;
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.auto-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.auto-card img {
+  display: block;
+  margin: 0 auto 12px auto;
+  border-radius: 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+.auto-card h3 {
+  margin: 0 0 10px;
+  color: #222;
+}
+
+.auto-card p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Dugmad */
+.buttons {
+  margin-top: 10px;
+}
+
+button {
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  margin: 0 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #003d80;
+}

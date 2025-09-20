@@ -1,0 +1,46 @@
+<h2>Postavi novi oglas</h2>
+
+<div *ngIf="greska" class="greska">{{ greska }}</div>
+
+<form (ngSubmit)="dodajOglas()" #oglasForm="ngForm" class="oglas-form">
+
+  <label for="slika">Slika automobila:</label>
+  <input type="file" id="slika" (change)="onFileSelected($event)" accept="image/*">
+
+  <div *ngIf="previewSlika">
+    <p>Pregled slike:</p>
+    <img [src]="previewSlika" alt="Izabrana slika" width="250" />
+  </div>
+  
+  <label for="marka">Marka:</label>
+  <input id="marka" [(ngModel)]="marka" name="marka" required>
+
+  <label for="model">Model:</label>
+  <input id="model" [(ngModel)]="model" name="model" required>
+
+  <label for="godina">Godina:</label>
+  <input type="number" id="godina" [(ngModel)]="godina" name="godina" required>
+
+  <label for="cena">Cena:</label>
+  <input type="number" id="cena" [(ngModel)]="cena" name="cena" required>
+
+  <label for="karoserija">Karoserija:</label>
+  <select id="karoserija" [(ngModel)]="karoserija" name="karoserija" required>
+    <option *ngFor="let k of karoserije" [value]="k">{{ k }}</option>
+  </select>
+
+  <label for="gorivo">Gorivo:</label>
+  <select id="gorivo" [(ngModel)]="gorivo" name="gorivo" required>
+    <option *ngFor="let g of goriva" [value]="g">{{ g }}</option>
+  </select>
+
+  <label for="region">Region:</label>
+  <select id="region" [(ngModel)]="region" name="region" required>
+    <option *ngFor="let r of regioni" [value]="r">{{ r }}</option>
+  </select>
+
+  <label for="opis">Opis:</label>
+  <textarea id="opis" [(ngModel)]="opis" name="opis" required></textarea>
+
+  <button type="submit" [disabled]="loading">Postavi oglas</button>
+</form>

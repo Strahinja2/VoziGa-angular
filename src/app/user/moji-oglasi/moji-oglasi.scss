@@ -1,0 +1,44 @@
+.moji-oglasi-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.lista-oglasa {
+  list-style: none;
+  padding: 0;
+}
+
+.oglas-item {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.oglas-slika {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.oglas-info h3 {
+  margin: 0 0 5px 0;
+}
+
+.status-pending {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-approved {
+  color: green;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: red;
+  font-weight: bold;
+}
